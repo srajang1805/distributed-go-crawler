@@ -1,128 +1,193 @@
-# Web Crawler & Intelligence Platform
+# Web Intelligence Platform
 
-A distributed web crawler with interactive graph visualization, structured data extraction, and LLM dataset export. Built with Go, Next.js, and PostgreSQL.
+A distributed web intelligence platform that crawls websites, maps page relationships, extracts structured metadata, and generates LLM-ready datasets for search, retrieval, and AI applications.
+
+Built with Go, Next.js, and PostgreSQL, the platform combines large-scale web discovery, knowledge graph visualization, metadata extraction, and dataset generation into a single interactive interface.
 
 ---
 
-## Features
+## Key Capabilities
 
-### Crawl Engine
-Multi-worker concurrent web crawler with robots.txt compliance, rate limiting, and polite crawl scheduling. Tracks visited URLs, manages crawl depth, and handles duplicate detection.
+### Distributed Crawl Engine
 
-### Interactive Graph
-Hierarchical visualization of crawled page relationships using React Flow and Dagre layout. Nodes display title, link count, and depth. Search, pan, zoom, and MiniMap for navigation.
+A concurrent, multi-worker crawler built in Go with:
 
-### Structured Data Extraction
-Extracts JSON-LD, OpenGraph tags, Twitter Cards, HTML meta tags, and Next.js page props from crawled pages. All structured data is stored and queryable alongside crawled content.
+* Robots.txt compliance
+* Crawl depth control
+* Duplicate URL detection
+* Rate limiting
+* Polite scheduling
+* Retry and failure handling
 
-### Metadata Extraction
-Description, canonical URL, language detection — extracted from each page and stored as structured metadata.
+Designed to efficiently discover and process interconnected content across websites.
 
-### LLM Dataset Export
-Processes crawled HTML into clean markdown, splits into semantic chunks (750-word target), and exports as JSONL — ready for fine-tuning or RAG pipelines.
+### Knowledge Graph Visualization
 
-### Export Preview
-Browse processed documents with a side-by-side panel showing metadata, extracted content, structured data, chunks, and full JSON/JSONL download.
+Interactive graph exploration powered by React Flow and Dagre.
+
+Features:
+
+* Hierarchical page relationship mapping
+* Searchable graph nodes
+* Zoom, pan, and MiniMap navigation
+* Page-level metadata inspection
+* Link topology analysis
+
+Allows users to understand site structure visually rather than through raw URLs.
+
+### Structured Metadata Extraction
+
+Automatically discovers and extracts:
+
+* JSON-LD
+* OpenGraph tags
+* Twitter Cards
+* Canonical URLs
+* Language metadata
+* HTML meta tags
+* Next.js hydration data
+* Embedded structured content
+
+All extracted metadata is stored alongside crawled pages for later analysis.
+
+### LLM Dataset Generation
+
+Transforms crawled HTML into AI-ready datasets:
+
+* HTML → Markdown conversion
+* Content cleaning and normalization
+* Semantic chunk generation
+* Metadata preservation
+* JSON export
+* JSONL export
+
+The resulting datasets can be used directly for:
+
+* Retrieval-Augmented Generation (RAG)
+* Fine-tuning experiments
+* Knowledge base construction
+* Semantic search systems
+
+### Export Preview & Data Inspection
+
+Explore processed content before exporting.
+
+Inspect:
+
+* Extracted text
+* Metadata
+* Structured data
+* Generated chunks
+* Raw JSON payloads
+* Export-ready JSONL records
 
 ---
 
 ## Architecture
 
-```
-┌─────────────┐     ┌──────────────┐     ┌────────────┐
-│  Next.js UI  │ ──→ │  Go API      │ ──→ │ PostgreSQL │
-│  (Vercel)    │     │  (Render)    │     │  (Neon)    │
-└─────────────┘     └──────────────┘     └────────────┘
+```text
+┌─────────────────┐
+│   Next.js UI    │
+│    (Vercel)     │
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│      Go API     │
+│    (Render)     │
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│   PostgreSQL    │
+│     (Neon)      │
+└─────────────────┘
 ```
 
-- **Frontend:** Next.js 16, Tailwind CSS, React Flow, Framer Motion
-- **Backend:** Go 1.22+, Chi router, pgx (PostgreSQL driver)
-- **Database:** PostgreSQL with auto-migration on startup
-- **Optional:** Prometheus + Grafana for local observability
+### Technology Stack
 
-> No external AI APIs, vector databases, or message brokers. Fully offline processing.
+#### Frontend
+
+* Next.js 16
+* React
+* Tailwind CSS
+* React Flow
+* Framer Motion
+* TanStack Query
+
+#### Backend
+
+* Go
+* Chi Router
+* pgx
+* Concurrent Worker Pools
+
+#### Database
+
+* PostgreSQL
+* Automatic Schema Migration
+
+#### Observability
+
+* Prometheus
+* Grafana
 
 ---
 
-## Quick Start
+## Highlights
 
-### Prerequisites
-- Go 1.22+, Node.js 20+, PostgreSQL (or use Neon)
-
-### 1. Database
-```bash
-createdb crawler
-```
-
-### 2. Backend
-```bash
-export DATABASE_URL="postgres://postgres:password@localhost:5432/crawler"
-export STORAGE_MODE=postgres
-go run .
-```
-Server starts on `:8080`. Tables auto-create on first run.
-
-### 3. Frontend
-```bash
-cd crawler-ui
-npm install
-export NEXT_PUBLIC_API_URL=http://localhost:8080
-npm run dev
-```
-Opens at `http://localhost:3000`.
-
-### 4. Demo Data
-Click **Load Demo Dataset** on the dashboard to seed 10 realistic documents with metadata, structured data, and chunks — no crawl needed.
+* Interactive website graph visualization
+* Structured metadata harvesting
+* JSON-LD and OpenGraph extraction
+* LLM-ready dataset generation
+* JSONL export pipeline
+* PostgreSQL-backed persistence
+* Demo dataset support
+* Production deployment on Vercel, Render, and Neon
+* Docker-based local development environment
 
 ---
 
-## API Endpoints
+## Demo Dataset
 
-| Method | Path | Description |
-|--------|------|-------------|
-| GET | `/health` | Health check → `{"status":"healthy"}` |
-| GET | `/stats` | Crawl statistics |
-| GET | `/pages` | Crawled pages (paginated) |
-| POST | `/crawl` | Start a new crawl |
-| GET | `/jobs` | List crawl jobs |
-| GET | `/crawl/{jobID}` | Job status |
-| GET | `/api/export/jsonl` | Download JSONL dataset |
-| GET | `/api/export/preview` | List processed documents |
-| GET | `/api/export/preview/detail?url=` | Document detail |
-| GET | `/api/demo/seed` | Seed demo dataset |
-| GET | `/metrics` | Prometheus metrics |
+The application includes a prebuilt dataset derived from real documentation pages.
+
+This allows anyone evaluating the project to immediately:
+
+1. Explore the graph
+2. Browse extracted pages
+3. Inspect metadata
+4. Preview generated chunks
+5. Export JSONL datasets
+
+without waiting for a crawl to complete.
 
 ---
 
-## Project Structure
+## Potential Applications
 
-```
-├── main.go                    # Entry point
-├── internal/
-│   ├── api/                   # HTTP handlers + router
-│   ├── crawler/               # Core crawl engine
-│   ├── fetcher/               # HTTP fetching + timeout
-│   ├── jobs/                  # Job manager
-│   ├── metrics/               # Prometheus metrics
-│   ├── parser/                # HTML link extraction
-│   ├── processing/            # HTML→markdown, chunking, metadata extraction
-│   ├── ratelimit/             # Rate limiter
-│   ├── robots/                # robots.txt checker
-│   └── storage/               # PostgreSQL / JSON storage
-├── crawler-ui/                # Next.js frontend
-│   └── src/
-│       ├── app/               # Pages (dashboard, graph, live, jobs, etc.)
-│       ├── components/        # UI components (shadcn/ui)
-│       ├── hooks/             # React Query hooks
-│       └── types/             # TypeScript interfaces
-├── docker-compose.yml         # Local dev with Prometheus + Grafana
-├── DEPLOYMENT.md              # Production deployment guide
-└── .env.example               # Environment variable reference
-```
+* Retrieval-Augmented Generation (RAG)
+* Internal documentation indexing
+* Knowledge graph construction
+* Website intelligence tooling
+* Search infrastructure
+* Content discovery systems
+* Dataset generation pipelines
+* AI agent memory preparation
 
 ---
 
+## Deployment
 
+| Component | Platform        |
+| --------- | --------------- |
+| Frontend  | Vercel          |
+| Backend   | Render          |
+| Database  | Neon PostgreSQL |
+
+The entire platform can be deployed using free-tier cloud services.
+
+---
 
 ## License
 
