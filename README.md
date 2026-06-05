@@ -122,33 +122,7 @@ Click **Load Demo Dataset** on the dashboard to seed 10 realistic documents with
 
 ---
 
-## Deployment
 
-The application deploys for **$0/month** on free tiers:
-
-| Service | Role |
-|---------|------|
-| [Vercel](https://vercel.com) | Frontend (Next.js) |
-| [Render](https://render.com) | Backend (Go) |
-| [Neon](https://neon.tech) | PostgreSQL |
-
-See [DEPLOYMENT.md](DEPLOYMENT.md) for step-by-step instructions.
-
----
-
-## Demo
-
-[Live Demo](https://your-app.vercel.app) — *replace with your deployed URL*
-
-Features to explore:
-1. **Dashboard** — crawl statistics, system health, recent jobs
-2. **Graph** — interactive page relationship visualization
-3. **Pages** — searchable crawled page table
-4. **Live** — real-time crawl activity feed
-5. **Export Preview** — inspect documents, metadata, structured data, chunks
-6. **JSONL Export** — download clean training data
-
----
 
 ## License
 
