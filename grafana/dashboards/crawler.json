@@ -1,0 +1,86 @@
+{
+  "title": "Crawler Dashboard",
+  "editable": true,
+  "tags": ["crawler"],
+  "timezone": "browser",
+  "panels": [
+    {
+      "title": "Jobs Running",
+      "type": "stat",
+      "gridPos": {"h": 8, "w": 4, "x": 0, "y": 0},
+      "targets": [{"expr": "crawler_jobs_running", "legendFormat": "Running"}],
+      "datasource": "Prometheus"
+    },
+    {
+      "title": "Jobs Completed",
+      "type": "stat",
+      "gridPos": {"h": 8, "w": 4, "x": 4, "y": 0},
+      "targets": [{"expr": "increase(crawler_jobs_completed[1m])", "legendFormat": "Completed"}],
+      "datasource": "Prometheus"
+    },
+    {
+      "title": "Pages Crawled",
+      "type": "stat",
+      "gridPos": {"h": 8, "w": 4, "x": 8, "y": 0},
+      "targets": [{"expr": "increase(crawler_pages_crawled_total[1m])", "legendFormat": "Pages"}],
+      "datasource": "Prometheus"
+    },
+    {
+      "title": "Database Writes",
+      "type": "stat",
+      "gridPos": {"h": 8, "w": 4, "x": 12, "y": 0},
+      "targets": [{"expr": "increase(crawler_db_writes_total[1m])", "legendFormat": "Writes"}],
+      "datasource": "Prometheus"
+    },
+    {
+      "title": "Database Errors",
+      "type": "stat",
+      "gridPos": {"h": 8, "w": 4, "x": 0, "y": 8},
+      "targets": [{"expr": "increase(crawler_db_errors_total[1m])", "legendFormat": "Errors"}],
+      "datasource": "Prometheus"
+    },
+    {
+      "title": "Requests Made",
+      "type": "stat",
+      "gridPos": {"h": 8, "w": 4, "x": 4, "y": 8},
+      "targets": [{"expr": "increase(crawler_requests_total[1m])", "legendFormat": "Requests"}],
+      "datasource": "Prometheus"
+    },
+    {
+      "title": "Queue Size",
+      "type": "stat",
+      "gridPos": {"h": 8, "w": 4, "x": 8, "y": 8},
+      "targets": [{"expr": "crawler_queue_size", "legendFormat": "Queue"}],
+      "datasource": "Prometheus"
+    },
+    {
+      "title": "Active Workers",
+      "type": "stat",
+      "gridPos": {"h": 8, "w": 4, "x": 12, "y": 8},
+      "targets": [{"expr": "crawler_active_workers", "legendFormat": "Workers"}],
+      "datasource": "Prometheus"
+    },
+    {
+      "title": "Rate Limit Waits",
+      "type": "stat",
+      "gridPos": {"h": 8, "w": 4, "x": 0, "y": 16},
+      "targets": [{"expr": "increase(crawler_rate_limit_waits_total[1m])", "legendFormat": "Waits"}],
+      "datasource": "Prometheus"
+    },
+    {
+      "title": "Robots Allowed",
+      "type": "stat",
+      "gridPos": {"h": 8, "w": 4, "x": 4, "y": 16},
+      "targets": [{"expr": "increase(crawler_robots_allowed_total[1m])", "legendFormat": "Allowed"}],
+      "datasource": "Prometheus"
+    },
+    {
+      "title": "Robots Blocked",
+      "type": "stat",
+      "gridPos": {"h": 8, "w": 4, "x": 8, "y": 16},
+      "targets": [{"expr": "increase(crawler_robots_blocked_total[1m])", "legendFormat": "Blocked"}],
+      "datasource": "Prometheus"
+    }
+  ],
+  "schemaVersion": 36
+}
