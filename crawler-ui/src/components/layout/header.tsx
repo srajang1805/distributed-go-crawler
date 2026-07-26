@@ -13,34 +13,29 @@ export function Header() {
 
   return (
     <header
-      className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b px-4 lg:px-6"
+      className="sticky top-0 z-30 flex h-14 items-center gap-4 px-6 lg:px-8"
       style={{
-        borderColor: "var(--border)",
-        backgroundColor: "color-mix(in srgb, var(--background) 85%, transparent)",
+        borderBottom: "1px solid var(--border)",
+        backgroundColor: "color-mix(in srgb, var(--background) 80%, transparent)",
         backdropFilter: "blur(12px)",
+        WebkitBackdropFilter: "blur(12px)",
       }}
     >
       <div className="flex items-center gap-2">
-        <span className="text-sm font-sans" style={{ color: "var(--muted-foreground)" }}>Crawl</span>
+        <span className="text-sm font-medium" style={{ color: "var(--muted-foreground)" }}>Distributed Crawler</span>
       </div>
       <div className="flex-1" />
       <div className="flex items-center gap-2">
-        <div
-          className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium"
-          style={{
-            backgroundColor: "rgba(97, 114, 94, 0.1)",
-            color: "#61725e",
-          }}
-        >
-          <span className="inline-flex h-1.5 w-1.5 rounded-full" style={{ backgroundColor: "#61725e" }} />
-          Healthy
+        <div className="flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium" style={{ backgroundColor: "color-mix(in srgb, var(--success) 12%, transparent)", color: "var(--success)" }}>
+          <span className="inline-flex h-1.5 w-1.5 rounded-full" style={{ backgroundColor: "var(--success)" }} />
+          System Online
         </div>
         {mounted && (
           <Button
             variant="ghost"
             size="icon"
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            style={{ color: "var(--muted-foreground)" }}
+            className="text-muted-foreground hover:text-foreground"
           >
             {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </Button>

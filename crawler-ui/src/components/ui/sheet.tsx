@@ -29,7 +29,7 @@ function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
         "fixed inset-0 z-50 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 supports-backdrop-filter:backdrop-blur-xs",
         className
       )}
-      style={{ backgroundColor: "rgba(26, 23, 19, 0.6)" }}
+      style={{ backgroundColor: "rgba(0, 0, 0, 0.4)" }}
       {...props}
     />
   )
@@ -109,7 +109,7 @@ function SheetTitle({ className, ...props }: SheetPrimitive.Title.Props) {
     <SheetPrimitive.Title
       data-slot="sheet-title"
       className={cn(
-        "font-heading text-base font-medium",
+        "text-base font-semibold leading-tight",
         className
       )}
       style={{ color: "var(--foreground)" }}

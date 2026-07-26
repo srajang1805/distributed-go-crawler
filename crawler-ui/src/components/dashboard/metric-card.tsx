@@ -13,33 +13,29 @@ interface MetricCardProps {
   subtext?: string
   loading?: boolean
   formatter?: (n: number) => string
-  color?: "gold" | "forest" | "bronze" | "rust"
+  color?: "indigo" | "emerald" | "amber" | "red"
 }
 
 const colorMap = {
-  gold: {
-    bg: "rgba(196, 154, 74, 0.1)",
-    text: "#c49a4a",
-    border: "rgba(196, 154, 74, 0.2)",
-    glow: "glow-gold",
+  indigo: {
+    bg: "rgba(99, 102, 241, 0.1)",
+    text: "#6366f1",
+    border: "rgba(99, 102, 241, 0.15)",
   },
-  forest: {
-    bg: "rgba(97, 114, 94, 0.1)",
-    text: "#61725e",
-    border: "rgba(97, 114, 94, 0.2)",
-    glow: "glow-forest",
+  emerald: {
+    bg: "rgba(16, 185, 129, 0.1)",
+    text: "#10b981",
+    border: "rgba(16, 185, 129, 0.15)",
   },
-  bronze: {
-    bg: "rgba(161, 109, 59, 0.1)",
-    text: "#a16d3b",
-    border: "rgba(161, 109, 59, 0.2)",
-    glow: "",
+  amber: {
+    bg: "rgba(245, 158, 11, 0.1)",
+    text: "#f59e0b",
+    border: "rgba(245, 158, 11, 0.15)",
   },
-  rust: {
-    bg: "rgba(184, 92, 74, 0.1)",
-    text: "#b85c4a",
-    border: "rgba(184, 92, 74, 0.2)",
-    glow: "glow-rust",
+  red: {
+    bg: "rgba(239, 68, 68, 0.1)",
+    text: "#ef4444",
+    border: "rgba(239, 68, 68, 0.15)",
   },
 }
 
@@ -52,20 +48,14 @@ export function MetricCard({
   subtext,
   loading,
   formatter = (n) => n.toLocaleString(),
-  color = "gold",
+  color = "indigo",
 }: MetricCardProps) {
   const c = colorMap[color]
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -2 }}
-      className="relative rounded-xl border p-5 parchment-panel transition-shadow duration-300"
-      style={{ borderColor: c.border }}
-    >
+    <div className="relative rounded-xl bg-card smooth-shadow p-5">
       <div className="flex items-start justify-between mb-3">
-        <span className="text-xs font-heading font-medium uppercase tracking-[0.15em]" style={{ color: "var(--muted-foreground)" }}>
+        <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
           {label}
         </span>
         <div
@@ -78,8 +68,8 @@ export function MetricCard({
 
       {loading ? (
         <div className="space-y-2">
-          <div className="h-9 w-24 rounded-md animate-pulse" style={{ backgroundColor: "var(--muted)" }} />
-          <div className="h-3 w-32 rounded-md animate-pulse" style={{ backgroundColor: "var(--muted)" }} />
+          <div className="h-8 w-20 rounded-md animate-pulse bg-muted" />
+          <div className="h-3 w-28 rounded-md animate-pulse bg-muted" />
         </div>
       ) : (
         <>
@@ -87,8 +77,7 @@ export function MetricCard({
             initial={{ opacity: 0, scale: 0.5 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ type: "spring", stiffness: 200, damping: 20 }}
-            className="text-[40px] font-heading font-bold tracking-tight leading-none mb-1.5 tabular-nums"
-            style={{ color: "var(--foreground)" }}
+            className="text-[32px] font-bold tracking-tight leading-none mb-1.5 tabular-nums text-foreground"
           >
             {formatter(value)}
           </motion.div>
@@ -98,19 +87,19 @@ export function MetricCard({
               <span
                 className="inline-flex items-center gap-0.5 text-xs font-medium px-1.5 py-0.5 rounded-full"
                 style={{
-                  color: trendDirection === "up" ? "#61725e" : "#b85c4a",
-                  backgroundColor: trendDirection === "up" ? "rgba(97, 114, 94, 0.1)" : "rgba(184, 92, 74, 0.1)",
+                  color: trendDirection === "up" ? "#10b981" : "#ef4444",
+                  backgroundColor: trendDirection === "up" ? "rgba(16, 185, 129, 0.1)" : "rgba(239, 68, 68, 0.1)",
                 }}
               >
-                {trendDirection === "up" ? "↑" : "↓"} {trend}
+                {trendDirection === "up" ? "+" : "-"} {trend}
               </span>
             )}
             {subtext && (
-              <span className="text-xs" style={{ color: "var(--muted-foreground)" }}>{subtext}</span>
+              <span className="text-xs text-muted-foreground">{subtext}</span>
             )}
           </div>
         </>
       )}
-    </motion.div>
+    </div>
   )
 }

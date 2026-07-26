@@ -4,7 +4,6 @@ import { useState, useEffect, createContext, useContext } from "react"
 import { logStartup } from "@/lib/api-config"
 import { QueryClientProvider } from "@tanstack/react-query"
 import { ThemeProvider } from "next-themes"
-import { AnimatePresence } from "framer-motion"
 import { Toaster } from "@/components/ui/sonner"
 import { getQueryClient } from "@/lib/query-client"
 import { Sidebar } from "@/components/layout/sidebar"
@@ -26,7 +25,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider
         attribute="class"
-        defaultTheme="dark"
+        defaultTheme="light"
         enableSystem
         disableTransitionOnChange
       >
@@ -38,10 +37,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
               style={{ paddingLeft: collapsed ? 64 : 240 }}
             >
               <Header />
-              <main className="flex-1 p-4 lg:p-6">
-                <AnimatePresence mode="wait">
-                  {children}
-                </AnimatePresence>
+              <main className="flex-1 p-6 lg:p-8">
+                {children}
               </main>
             </div>
           </div>

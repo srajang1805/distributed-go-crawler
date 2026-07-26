@@ -7,13 +7,12 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-eb-garamond), serif;
-  --font-heading: var(--font-cormorant), serif;
-  --font-mono: var(--font-jetbrains), monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
   --font-size-xs: 0.8125rem;
-  --font-size-sm: 0.9375rem;
-  --font-size-base: 1rem;
-  --font-size-lg: 1.125rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 0.9375rem;
+  --font-size-lg: 1.0625rem;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -43,9 +42,11 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: 0.25rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.625rem;
   --radius-xl: 0.75rem;
   --radius-2xl: 1rem;
   --radius-3xl: 1.25rem;
@@ -53,72 +54,75 @@
 }
 
 :root {
-  --background: #f2ede4;
-  --foreground: #2c241e;
-  --card: #eae3d7;
-  --card-foreground: #2c241e;
-  --popover: #eae3d7;
-  --popover-foreground: #2c241e;
-  --primary: #b8893a;
-  --primary-foreground: #f2ede4;
-  --secondary: #9a6534;
-  --secondary-foreground: #f2ede4;
-  --muted: #e3dcd0;
-  --muted-foreground: #5f5549;
-  --accent: #b8893a;
-  --accent-foreground: #f2ede4;
-  --destructive: #b85c4a;
-  --border: #c8b9a8;
-  --input: #c8b9a8;
-  --ring: #b8893a;
-  --radius: 0.375rem;
-  --chart-1: #b8893a;
-  --chart-2: #9a6534;
-  --chart-3: #61725e;
-  --chart-4: #a87a3a;
-  --chart-5: #8c6a50;
-  --sidebar: #eae3d7;
-  --sidebar-foreground: #2c241e;
-  --sidebar-primary: #b8893a;
-  --sidebar-primary-foreground: #f2ede4;
-  --sidebar-accent: #d9d0c2;
-  --sidebar-accent-foreground: #2c241e;
-  --sidebar-border: #c8b9a8;
-  --sidebar-ring: #b8893a;
+  --background: #f8f9fc;
+  --foreground: #111827;
+  --card: #ffffff;
+  --card-foreground: #111827;
+  --popover: #ffffff;
+  --popover-foreground: #111827;
+  --primary: #4f46e5;
+  --primary-foreground: #ffffff;
+  --secondary: #f3f4f6;
+  --secondary-foreground: #111827;
+  --muted: #f3f4f6;
+  --muted-foreground: #6b7280;
+  --accent: #f3f4f6;
+  --accent-foreground: #111827;
+  --destructive: #ef4444;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --border: #e5e7eb;
+  --input: #e5e7eb;
+  --ring: #4f46e5;
+  --chart-1: #4f46e5;
+  --chart-2: #3b82f6;
+  --chart-3: #10b981;
+  --chart-4: #f59e0b;
+  --chart-5: #8b5cf6;
+  --sidebar: #111827;
+  --sidebar-foreground: #e5e7eb;
+  --sidebar-primary: #6366f1;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1f2937;
+  --sidebar-accent-foreground: #f9fafb;
+  --sidebar-border: #1f2937;
+  --sidebar-ring: #6366f1;
 }
 
 .dark {
-  --background: #1a1713;
-  --foreground: #d4c9b8;
-  --card: #221e19;
-  --card-foreground: #d4c9b8;
-  --popover: #221e19;
-  --popover-foreground: #d4c9b8;
-  --primary: #c49a4a;
-  --primary-foreground: #1a1713;
-  --secondary: #a16d3b;
-  --secondary-foreground: #1a1713;
-  --muted: #2a2520;
-  --muted-foreground: #8c7e71;
-  --accent: #c49a4a;
-  --accent-foreground: #1a1713;
-  --destructive: #b85c4a;
-  --border: rgba(196, 154, 74, 0.15);
-  --input: rgba(196, 154, 74, 0.15);
-  --ring: #c49a4a;
-  --chart-1: #c49a4a;
-  --chart-2: #a16d3b;
-  --chart-3: #61725e;
-  --chart-4: #b88a4a;
-  --chart-5: #8c6a50;
-  --sidebar: #1a1713;
-  --sidebar-foreground: #d4c9b8;
-  --sidebar-primary: #c49a4a;
-  --sidebar-primary-foreground: #1a1713;
-  --sidebar-accent: #2a2520;
-  --sidebar-accent-foreground: #d4c9b8;
-  --sidebar-border: rgba(196, 154, 74, 0.12);
-  --sidebar-ring: #c49a4a;
+  --background: #0f1117;
+  --foreground: #e5e7eb;
+  --card: #1a1d27;
+  --card-foreground: #e5e7eb;
+  --popover: #1a1d27;
+  --popover-foreground: #e5e7eb;
+  --primary: #6366f1;
+  --primary-foreground: #ffffff;
+  --secondary: #1f2937;
+  --secondary-foreground: #e5e7eb;
+  --muted: #1f2937;
+  --muted-foreground: #9ca3af;
+  --accent: #1f2937;
+  --accent-foreground: #e5e7eb;
+  --destructive: #ef4444;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --border: #1f2937;
+  --input: #1f2937;
+  --ring: #6366f1;
+  --chart-1: #6366f1;
+  --chart-2: #3b82f6;
+  --chart-3: #10b981;
+  --chart-4: #f59e0b;
+  --chart-5: #8b5cf6;
+  --sidebar: #0c0e14;
+  --sidebar-foreground: #e5e7eb;
+  --sidebar-primary: #6366f1;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1a1d27;
+  --sidebar-accent-foreground: #f9fafb;
+  --sidebar-border: #1f2937;
+  --sidebar-ring: #6366f1;
 }
 
 @layer base {
@@ -126,31 +130,33 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
-    line-height: 1.65;
-  }
-  p, li, td, th {
-    line-height: 1.65;
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 }
 
 @layer utilities {
-  .parchment-panel {
-    background: var(--card);
+  .smooth-shadow {
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.04),
+      0 0 0 1px rgba(0, 0, 0, 0.03),
+      0 1px 3px rgba(0, 0, 0, 0.04),
       0 1px 2px rgba(0, 0, 0, 0.06);
   }
-  .parchment-elevated {
-    background: var(--popover);
+  .smooth-shadow-md {
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.05),
-      0 4px 12px rgba(0, 0, 0, 0.1);
+      0 0 0 1px rgba(0, 0, 0, 0.03),
+      0 2px 6px rgba(0, 0, 0, 0.04),
+      0 4px 12px rgba(0, 0, 0, 0.06);
   }
-  .graph-bg {
-    background: var(--card);
-    background-image:
-      radial-gradient(circle at 25% 25%, rgba(196, 154, 74, 0.03) 0%, transparent 50%),
-      radial-gradient(circle at 75% 75%, rgba(161, 109, 59, 0.02) 0%, transparent 50%);
+  .dark .smooth-shadow {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.02),
+      0 1px 3px rgba(0, 0, 0, 0.2);
+  }
+  .dark .smooth-shadow-md {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.02),
+      0 2px 6px rgba(0, 0, 0, 0.25),
+      0 4px 12px rgba(0, 0, 0, 0.3);
   }
 }

@@ -1,23 +1,16 @@
 "use client"
 
 import { useState, useEffect, useRef } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { AnimatePresence } from "framer-motion"
 import { useJobs } from "@/hooks/useJobs"
 import { usePages } from "@/hooks/usePages"
 import { useStats } from "@/hooks/useStats"
 import { Badge } from "@/components/ui/badge"
 import { Activity, Globe, ListChecks, Clock, History, Zap } from "lucide-react"
 
-const statusStyles: Record<string, React.CSSProperties> = {
-  queued: { backgroundColor: "rgba(161, 109, 59, 0.15)", color: "#a16d3b", borderColor: "rgba(161, 109, 59, 0.25)" },
-  running: { backgroundColor: "rgba(196, 154, 74, 0.15)", color: "#c49a4a", borderColor: "rgba(196, 154, 74, 0.25)" },
-  completed: { backgroundColor: "rgba(97, 114, 94, 0.15)", color: "#61725e", borderColor: "rgba(97, 114, 94, 0.25)" },
-  failed: { backgroundColor: "rgba(184, 92, 74, 0.15)", color: "#b85c4a", borderColor: "rgba(184, 92, 74, 0.25)" },
-}
-
 export default function LivePage() {
-  const { data: jobs, isLoading: jobsLoading } = useJobs()
-  const { data: pages, isLoading: pagesLoading } = usePages({ limit: 50 })
+  const { data: jobs } = useJobs()
+  const { data: pages } = usePages({ limit: 50 })
   const { data: stats } = useStats()
   const [recentUrls, setRecentUrls] = useState<{ url: string; time: Date }[]>([])
   const prevLenRef = useRef(0)
@@ -54,110 +47,93 @@ export default function LivePage() {
     }
   }, [pageList])
 
-  const workerActivity = [
-    ...running.map((j) => ({ worker: "Worker 1", url: j.url, status: j.status })),
-  ]
+  const workerActivity = running.map((j) => ({ worker: "Worker 1", url: j.url, status: j.status }))
 
   const statCards = [
-    { label: "Active Jobs", value: running.length, icon: Activity, color: "#c49a4a" },
-    { label: "Queue Size", value: queued.length, icon: ListChecks, color: "#a16d3b" },
-    { label: "Completed", value: completed.length, icon: Clock, color: "#61725e" },
-    { label: "Total Pages", value: stats?.pages_crawled ?? 0, icon: Globe, color: "#c49a4a" },
+    { label: "Active Jobs", value: running.length, icon: Activity, color: "#6366f1", bg: "rgba(99, 102, 241, 0.1)" },
+    { label: "Queue Size", value: queued.length, icon: ListChecks, color: "#f59e0b", bg: "rgba(245, 158, 11, 0.1)" },
+    { label: "Completed", value: completed.length, icon: Clock, color: "#10b981", bg: "rgba(16, 185, 129, 0.1)" },
+    { label: "Total Pages", value: stats?.pages_crawled ?? 0, icon: Globe, color: "#6366f1", bg: "rgba(99, 102, 241, 0.1)" },
   ]
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.3 }}
-      className="space-y-6"
-    >
+    <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-heading font-bold tracking-tight" style={{ color: "var(--foreground)" }}>Live</h1>
-        <p className="text-sm mt-1" style={{ color: "var(--muted-foreground)" }}>{stats?.pages_crawled ?? 0} pages</p>
+        <h1 className="text-xl font-bold tracking-tight text-foreground">Live Monitor</h1>
+        <p className="text-sm mt-1 text-muted-foreground">{stats?.pages_crawled ?? 0} pages crawled</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {statCards.map((item, i) => (
-          <motion.div
+          <div
             key={item.label}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.05 }}
-            className="rounded-xl border p-4 parchment-panel"
-            style={{ borderColor: "var(--border)" }}
+            className="rounded-xl bg-card smooth-shadow p-5"
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-heading font-medium uppercase tracking-[0.15em]" style={{ color: "var(--muted-foreground)" }}>{item.label}</span>
+              <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{item.label}</span>
               <item.icon className="h-4 w-4" style={{ color: item.color }} />
             </div>
-            <p className="text-3xl font-heading font-bold tabular-nums" style={{ color: item.color }}>{item.value}</p>
-          </motion.div>
+            <p className="text-2xl font-bold tabular-nums" style={{ color: item.color }}>{item.value}</p>
+          </div>
         ))}
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border p-4 parchment-panel" style={{ borderColor: "var(--border)" }}>
-          <h3 className="text-sm font-heading font-medium mb-3 flex items-center gap-2" style={{ color: "var(--foreground)" }}>
-            <Zap className="h-4 w-4" style={{ color: "#c49a4a" }} />
+        <div className="rounded-xl bg-card smooth-shadow p-5">
+          <h3 className="text-sm font-semibold text-foreground mb-4 flex items-center gap-2">
+            <Zap className="h-4 w-4 text-primary" />
             Worker Activity
           </h3>
           <div className="space-y-2">
             {workerActivity.length === 0 ? (
-              <p className="text-sm py-8 text-center" style={{ color: "var(--muted-foreground)" }}>No active workers</p>
+              <p className="text-sm py-8 text-center text-muted-foreground">No active workers</p>
             ) : (
               workerActivity.map((w, i) => (
-                <motion.div
+                <div
                   key={i}
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.1 }}
-                  className="flex items-center gap-3 rounded-lg border px-3 py-2"
-                  style={{ borderColor: "rgba(196, 154, 74, 0.1)" }}
+                  className="flex items-center gap-3 rounded-lg border px-3 py-2.5"
                 >
-                  <div
-                    className="flex items-center justify-center w-7 h-7 rounded-full text-xs font-medium shrink-0"
-                    style={{ backgroundColor: "rgba(196, 154, 74, 0.1)", color: "#c49a4a" }}
-                  >
+                  <div className="flex items-center justify-center w-7 h-7 rounded-full text-xs font-semibold bg-primary/10 text-primary shrink-0">
                     {w.worker.split(" ")[1]}
                   </div>
-                  <span className="text-sm truncate flex-1" style={{ color: "var(--foreground)" }}>{w.url}</span>
-                  <Badge className="text-xs px-2 py-0.5 shrink-0 border" style={statusStyles[w.status]}>
+                  <span className="text-sm truncate flex-1 text-foreground">{w.url}</span>
+                  <Badge
+                    className="text-xs border shrink-0"
+                    style={{
+                      backgroundColor: "rgba(99, 102, 241, 0.1)",
+                      color: "#6366f1",
+                      borderColor: "rgba(99, 102, 241, 0.2)",
+                    }}
+                  >
                     {w.status}
                   </Badge>
-                </motion.div>
+                </div>
               ))
             )}
           </div>
         </div>
 
-        <div className="rounded-xl border p-4 parchment-panel" style={{ borderColor: "var(--border)" }}>
-          <h3 className="text-sm font-heading font-medium mb-3 flex items-center gap-2" style={{ color: "var(--foreground)" }}>
-            <History className="h-4 w-4" style={{ color: "#c49a4a" }} />
+        <div className="rounded-xl bg-card smooth-shadow p-5">
+          <h3 className="text-sm font-semibold text-foreground mb-4 flex items-center gap-2">
+            <History className="h-4 w-4 text-primary" />
             Activity Feed
           </h3>
-          <div className="space-y-1 max-h-[400px] overflow-y-auto">
+          <div className="space-y-1 max-h-[360px] overflow-y-auto">
             <AnimatePresence>
               {activityFeed.current.length === 0 ? (
-                <p className="text-sm py-8 text-center" style={{ color: "var(--muted-foreground)" }}>Waiting for activity…</p>
+                <p className="text-sm py-8 text-center text-muted-foreground">Waiting for activity...</p>
               ) : (
                 activityFeed.current.slice(0, 20).map((entry, i) => (
-                  <motion.div
+                  <div
                     key={`${entry.msg}-${i}`}
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm"
-                    onMouseEnter={(e) => e.currentTarget.style.backgroundColor = "var(--muted)"}
-                    onMouseLeave={(e) => e.currentTarget.style.backgroundColor = "transparent"}
+                    className="flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm hover:bg-muted transition-colors"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: "#61725e" }} />
-                    <span className="truncate flex-1" style={{ color: "var(--muted-foreground)" }}>{entry.msg}</span>
-                    <span className="text-xs tabular-nums shrink-0" style={{ color: "rgba(140, 126, 113, 0.6)" }}>
+                    <span className="w-1.5 h-1.5 rounded-full shrink-0 bg-success" />
+                    <span className="truncate flex-1 text-muted-foreground">{entry.msg}</span>
+                    <span className="text-xs tabular-nums shrink-0 text-muted-foreground/60">
                       {entry.time.toLocaleTimeString()}
                     </span>
-                  </motion.div>
+                  </div>
                 ))
               )}
             </AnimatePresence>
@@ -165,35 +141,30 @@ export default function LivePage() {
         </div>
       </div>
 
-      <div className="rounded-xl border p-4 parchment-panel" style={{ borderColor: "var(--border)" }}>
-        <h3 className="text-sm font-heading font-medium mb-3 flex items-center gap-2" style={{ color: "var(--foreground)" }}>
-          <Globe className="h-4 w-4" style={{ color: "#c49a4a" }} />
+      <div className="rounded-xl bg-card smooth-shadow p-5">
+        <h3 className="text-sm font-semibold text-foreground mb-4 flex items-center gap-2">
+          <Globe className="h-4 w-4 text-primary" />
           Recently Crawled
         </h3>
         <div className="space-y-1">
           {recentUrls.length === 0 ? (
-            <p className="text-sm py-8 text-center" style={{ color: "var(--muted-foreground)" }}>No pages crawled yet</p>
+            <p className="text-sm py-8 text-center text-muted-foreground">No pages crawled yet</p>
           ) : (
             recentUrls.map((item, i) => (
-              <motion.div
+              <div
                 key={`${item.url}-${i}`}
-                initial={{ opacity: 0, x: -5 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.02 }}
-                className="flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm"
-                onMouseEnter={(e) => e.currentTarget.style.backgroundColor = "var(--muted)"}
-                onMouseLeave={(e) => e.currentTarget.style.backgroundColor = "transparent"}
+                className="flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm hover:bg-muted transition-colors"
               >
-                <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: "#c49a4a" }} />
-                <span className="font-mono text-xs truncate flex-1" style={{ color: "var(--foreground)" }}>{item.url}</span>
-                <span className="text-xs tabular-nums shrink-0" style={{ color: "rgba(140, 126, 113, 0.6)" }}>
+                <span className="w-1.5 h-1.5 rounded-full shrink-0 bg-primary" />
+                <span className="font-mono text-xs truncate flex-1 text-foreground">{item.url}</span>
+                <span className="text-xs tabular-nums shrink-0 text-muted-foreground/60">
                   {item.time.toLocaleTimeString()}
                 </span>
-              </motion.div>
+              </div>
             ))
           )}
         </div>
       </div>
-    </motion.div>
+    </div>
   )
 }
